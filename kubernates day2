@@ -61,3 +61,35 @@ It can be modified per client requirements (e.g., changed to 3 seconds for near 
 
 Yes, Grafana supports CloudWatch as an optional data source. 11
 Steps: Expose the CloudWatch endpoint → Add it as a new connection in Grafana → Provide authentication (username/password) → Data will be visualized on Grafana dashboards
+Prometheus Stack Components
+Three tools work together as a combined monitoring application: 1
+
+Grafana — 3 pods (handles heavy load) 2
+Alert Manager — 2 pods 3
+Kube State Metrics — pulls Kubernetes state data 3
+Node Exporter — runs on every node, pulls application & infrastructure metrics, saved to Persistent Volumes 4
+Grafana Key Features
+Homepage shows alerts and blocks 5
+Core feature: Dashboards (Cluster, Namespace, Node, Pod, Workloads, Master Components) 6
+Data Source: Prometheus exposed on port 19090 7
+Grafana exposed on port 3000 via Load Balancer 8
+Ready-made dashboard templates importable via ID (e.g., ID 6417) 9
+Scrape Interval
+Default: 30 seconds; can be modified (e.g., changed to 7 seconds in real project) 1011
+Integrations
+CloudWatch (AWS), MySQL, Azure Monitor, Azure SQL, Azure DevOps 12
+❓ Session Q&A
+Q: How to get external URL after expose? A: Run kubectl get svc -n monitor to check services. 13
+
+Q: Why no data in dashboard? A: Cluster must exist before data is available; data source (Prometheus) must be connected. 1415
+
+💼 Interview Questions & Answers
+1. What are the three main components of the Prometheus stack? Grafana, Alert Manager, and Kube State Metrics. 1
+
+2. What does Node Exporter do? Runs on every Kubernetes node and pulls application and infrastructure metrics into Persistent Volumes. 4
+
+3. How does Grafana connect to Prometheus? Via a new data source connection using Prometheus URL (port 19090). 716
+
+4. What is the default scrape interval? 30 seconds; adjustable per client needs. 10
+
+5. Can Grafana integrate with AWS CloudWatch? Yes — expose the CloudWatch endpoint, add as new connection with credentials, and visualize data on Grafana. 
