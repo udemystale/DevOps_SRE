@@ -1,0 +1,63 @@
+Session Notes: Prometheus & Grafana (Day 2)
+Key Concepts
+Prometheus Stack Components — Three tools work together: 1
+
+Grafana — 3 pods running (handles heavy load) 2
+Alert Manager — 2 pods running 3
+Kube State Metrics — pulls Kubernetes state data 3
+Additional Components: 45
+
+Node Exporter — runs on every node, pulls infrastructure & application metrics
+Data is saved into Persistent Volumes
+Grafana Overview: 67
+
+Homepage shows alerts and blocks
+Most important feature: Dashboards
+Dashboards available for: Cluster, Namespace, Node, Pod, Workloads, Kubernetes Master Components 89
+Data Source Configuration: 1011
+
+Grafana pulls data from Prometheus as data source
+Prometheus exposed on port 19090 12
+Grafana exposed on port 3000 via Load Balancer 13
+Scrape Interval: Default is 30 seconds 14
+
+Integrations possible: CloudWatch (AWS), MySQL, Azure Monitor, Azure SQL, Azure DevOps 1516
+
+❓ Q&A
+Q: What is the release name in Helm install? A: It is the name of the release; can be customized. 17
+
+Q: Where is the external URL visible after expose command? A: Check services using kubectl get svc -n monitor. 18
+
+Q: Why is there no data in the dashboard? A: No data before cluster creation time; data source (Prometheus) must be connected. 1019
+
+💼 Interview Questions
+What are the three main components of the Prometheus stack? 1
+What is the role of Node Exporter in Kubernetes monitoring? 5
+How does Grafana connect to Prometheus as a data source? 11
+What is the default scrape interval in Prometheus? 14
+Can Grafana integrate with AWS CloudWatch? How
+
+nterview Questions & Answers
+1. What are the three main components of the Prometheus stack?
+
+The three tools are Grafana, Alert Manager, and Kube State Metrics, which work together as a combined monitoring application. 123
+Grafana runs 3 pods (handles heavy load) 2
+Alert Manager runs 2 pods 3
+2. What is the role of Node Exporter in Kubernetes monitoring?
+
+Node Exporter runs on every node in Kubernetes and pulls two types of metrics: 4
+Application metrics
+Infrastructure metrics
+All metric data is saved into Persistent Volumes. 45
+3. How does Grafana connect to Prometheus as a data source?
+
+Grafana connects to Prometheus via a data source configuration (New Connection). 6
+Prometheus is exposed on port 19090, and this URL is used as the data source endpoint in Grafana. 7
+4. What is the default scrape interval in Prometheus?
+
+The default scrape interval is 30 seconds. 8
+It can be modified per client requirements (e.g., changed to 3 seconds for near real-time monitoring), but shorter intervals may cause data skipping. 910
+5. Can Grafana integrate with AWS CloudWatch? How?
+
+Yes, Grafana supports CloudWatch as an optional data source. 11
+Steps: Expose the CloudWatch endpoint → Add it as a new connection in Grafana → Provide authentication (username/password) → Data will be visualized on Grafana dashboards
