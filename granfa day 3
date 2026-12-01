@@ -92,3 +92,50 @@ Q: When should debug mode be enabled?
 A: Only when a problem occurs; enable it, reproduce the issue, capture detailed logs, then disable it to save disk space.
 
 INTERVIEW TIP: If asked about alerts, mention Alert Rules, Contact Points, and Notification Policy as the three pillars.
+
+
+NOTES (from ~8:44 AM IST context - Silence/Blackout in Grafana/Prometheus):
+
+Silence Alerts:
+
+During maintenance or patching activity, you can create a "Silence" in Grafana/Prometheus.
+You set a Start Time and End Time (e.g., 2-3 hours) for the silence window.
+During this window, no alerts will be triggered or sent to the on-call team.
+This is also known as "Blackout" in many organizations.
+Use cases: Patching activity, Maintenance window, Planned outage, Client-informed outage.
+Active Notifications Panel:
+
+From the Active Notifications panel, you can see which alerts have already been triggered.
+All triggered alerts are visible in this panel.
+Q and A:
+
+Q1: What is Silence in Grafana?
+A: Silence is a feature that suppresses alerts for a defined time window during planned maintenance or patching.
+
+Q2: What is another name for Silence?
+A: It is also called Blackout in many organizations.
+
+Q3: How do you configure Silence?
+A: You set a Start Time and End Time for the silence window (e.g., 2-3 hours).
+
+Q4: What happens during a Silence window?
+A: No alerts are triggered or sent to the on-call team during that period.
+
+Q5: Where can you see all triggered alerts?
+A: In the Active Notifications panel in Grafana.
+
+Interview Q and A:
+
+Q1: Why do we use Silence or Blackout in monitoring tools like Grafana?
+A: To avoid unnecessary alert noise during planned maintenance, patching, or outage windows so the on-call team is not disturbed.
+
+Q2: What details are required to create a Silence in Grafana?
+A: You need to define the start time and end time of the maintenance window along with the alert matchers.
+
+Q3: What is the difference between Silence and disabling an alert?
+A: Silence is temporary and time-bound. Disabling an alert removes it permanently or until manually re-enabled. Silence is safer for planned activities.
+
+Q4: Where do you monitor which alerts have fired in Grafana?
+A: In the Active Notifications panel, you can see all alerts that have been triggered.
+
+
