@@ -1,0 +1,45 @@
+ Day 3 Prometheus & Grafana Session
+
+Main Topics Covered:
+
+Role Clarity: After setup, DevOps hands over Grafana to L2/L3 teams. DevOps only steps in when infra issues escalate.
+
+Dashboard Import: You can import dashboards using a dashboard ID (e.g., 12740) or JSON file. Go to Dashboards > Plus > Import > enter ID > load > select data source > import.
+
+No Data Issue: If a panel shows "no data," the metric name in the query may be wrong or incomplete. Use the Explore section to verify if the metric exists in Prometheus before editing the panel query.
+
+Customization: Panels can be resized, renamed, made transparent, and display styles can be changed (graph, table, list, etc.).
+
+Threshold: A limit value set on a panel. Green = normal, Red = beyond limit. Helps visually identify problems quickly.
+
+Alerting: Alert Manager is the component in Grafana (similar to AWS SNS) used to trigger alerts. Alerts can go to Email, Slack, or MS Teams.
+
+Metrics Without Logs: If an application is not generating logs or metrics, you must go back to the developer and request them to add metric/log generation code. Without metrics, dashboards cannot be built.
+
+Key Components: Node Exporter fetches node-level data. Kube State Metrics fetches Kubernetes cluster data and sends it to Prometheus via pull mechanism.
+
+Q and A:
+
+Q: What is threshold?
+A: A limit set on a dashboard panel. Values beyond the limit are shown in red to indicate a problem.
+
+Q: What is Alert Manager?
+A: It is the Grafana component used to send alert notifications, similar to AWS SNS. It supports email, Slack, and Teams.
+
+Q: What if a panel shows no data?
+A: The metric name in the query is likely wrong. Use Explore to find the correct metric name in Prometheus and update the panel query.
+
+Q: What if an application does not generate metrics?
+A: Escalate to the developer to add metric/log generation code. Without metrics, monitoring is not possible.
+
+Interview Q and A:
+
+Q: Which component triggers alerts in Grafana?
+A: Alert Manager.
+
+Q: What is the role of Kube State Metrics?
+A: It runs in Kubernetes and sends cluster metrics to Prometheus using a pull mechanism.
+
+Q: What is Node Exporter?
+A: It collects node-level system metrics and exposes them to Prometheus.
+
