@@ -43,3 +43,52 @@ A: It runs in Kubernetes and sends cluster metrics to Prometheus using a pull me
 Q: What is Node Exporter?
 A: It collects node-level system metrics and exposes them to Prometheus.
 
+NOTES (After 8:35 AM IST - Day 3 Prometheus & Grafana)
+
+TOPIC 1: DASHBOARD CUSTOMIZATION
+
+You can import dashboards using a dashboard ID from Grafana's library
+If a panel shows "No Data," check if the metric name/query is correct
+Go to Explore option to verify if a metric actually exists in Prometheus
+You can edit panels, change graph styles, add thresholds (green=normal, red=critical)
+Threshold = a limit; if value crosses it, color changes to alert you visually
+TOPIC 2: ALERTING IN GRAFANA
+Three key components of alerting:
+
+Alert Rules - define conditions (e.g., CPU > 80%)
+Contact Points - who receives the alert (L1, L2, L3 teams)
+Notification Policy - when and how alerts are sent
+Alert channels used in companies: Email, Slack, Microsoft Teams
+Alert Manager = Grafana's built-in component (similar to AWS SNS)
+
+TOPIC 3: LOGGING LEVELS
+
+Info logs = basic/default information only
+Debug logs = detailed, everything captured (used for troubleshooting)
+By default, production apps run in Info mode
+Enable Debug mode only when a problem occurs, then disable after fixing
+Debug mode can increase log size by up to 800 times
+TOPIC 4: SECURITY IN LOGGING
+
+Logs may contain sensitive/critical information
+Use masking (sensitive = true in config) to hide sensitive data
+For full log security, use a separate logging tool like Splunk
+Give access only to authorized teams (e.g., only L3 can see logs)
+TOPIC 5: METRICS & MONITORING
+
+Node Exporter collects node-level metrics
+Kube State Metrics collects Kubernetes cluster metrics
+If an application is not generating metrics, ask the developer to add them
+Without metrics, dashboards cannot be created
+Q AND A:
+
+Q: What is threshold?
+A: A limit value set on a dashboard panel; crossing it changes the color to red as a visual warning.
+
+Q: What is Alert Manager?
+A: Grafana's built-in notification service, similar to AWS SNS, used to trigger and route alerts.
+
+Q: When should debug mode be enabled?
+A: Only when a problem occurs; enable it, reproduce the issue, capture detailed logs, then disable it to save disk space.
+
+INTERVIEW TIP: If asked about alerts, mention Alert Rules, Contact Points, and Notification Policy as the three pillars.
