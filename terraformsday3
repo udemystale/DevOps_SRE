@@ -1,0 +1,35 @@
+Here are Terraform notes and Interview Q&A based on the session:
+
+TERRAFORM NOTES:
+
+Key Commands:
+
+terraform init - Downloads all dependency files, modules, and plugins in one command.
+terraform plan - Checks the state file, reviews code changes, and shows what will be created or deleted (drift detection).
+terraform apply - Executes actual changes in the environment after plan is satisfied. Saves info to state file.
+terraform refresh - Used when manual changes are made to infra; updates the state file with new changes.
+terraform destroy - Destroys all resources defined in the main.tf file.
+terraform validate - Checks syntax of the Terraform code.
+terraform fmt - Formats/indents the code for readability. After using fmt, code should be pushed to version control.
+Important Concepts:
+
+State file stores memory of all activities performed.
+Version 0.14 and above is recommended because earlier versions required hardcoding access/secret keys directly in code, which is a security risk. From version 0.13 onwards, keys can be configured via AWS Configure or cloud plugins.
+Sensitive variables introduced from version 0.14 to protect credentials.
+Target flag (--target) is used to destroy or apply changes to a specific resource only.
+INTERVIEW Q&A:
+
+Q: Why use Terraform version greater than 0.14?
+A: Earlier versions required sensitive credentials like access keys to be hardcoded in the code. From 0.13/0.14 onwards, sensitive variables and lock files were introduced, improving security and dependency management.
+
+Q: What is the difference between validate and fmt?
+A: Validate checks syntax correctness. fmt checks and fixes code formatting/indentation.
+
+Q: How to delete only one specific resource out of many?
+A: Use the terraform destroy --target command with the specific resource name/ID.
+
+Q: What does terraform refresh do?
+A: It updates the state file if any manual changes were made directly to the infrastructure outside of Terraform.
+
+Q: What is the state file?
+A: It acts as memory for Terraform, storing information about all infrastructure activities performed.
