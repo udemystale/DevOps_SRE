@@ -70,3 +70,48 @@ Agentless configuration, simple YAML-based playbooks, works via SSH, supports th
 
 What is Coming Next (Tomorrow's Class)?
 Practical setup of Ansible, SSH configuration, public/private key concepts, and hands-on work with Docker containers will be covered.
+Ansible Architecture Notes & Q&A
+
+ARCHITECTURE OVERVIEW
+
+Ansible has two main components:
+
+Master Machine - The server where Ansible software is installed. It holds all configuration, playbooks, and target machine information. All activities are controlled from here.
+
+Target Machines - The remote machines on which tasks are performed (web servers, DB servers, etc.). No agent needs to be installed on them.
+
+KEY COMPONENTS
+
+Playbook - Written in YAML format. Contains all instructions/commands to be executed on target machines. Easy to read, even for non-technical people.
+
+Inventory File (Host File) - Contains IP addresses or hostnames of target machines. You can group servers (e.g., web servers, DB servers) within this file or create separate host files for each group.
+
+CMDB (Configuration Management Database) - Stores information about all activities performed.
+
+Modules/Plugins - Ready-made tools available in Ansible to perform specific tasks.
+
+HOW IT WORKS
+
+Ansible uses SSH to connect from master to target machines. You generate a public/private key pair on the master, copy the public key to target machines, and then execute playbooks. No special agent or software is needed on target machines (agentless).
+
+Q&A
+
+Q: What language is Ansible code written in?
+A: YAML (human-readable format).
+
+Q: Why is Ansible popular over Chef or Puppet?
+A: Ansible is agentless. Chef and Puppet require an agent to be installed on every target machine, which is complex and difficult to manage, especially with containers.
+
+Q: When was Ansible released?
+A: 2012, making it a mature and trusted tool.
+
+Q: How do you target only specific servers (e.g., 10 web servers out of 100)?
+A: By using grouping in the inventory file. You list web servers under a specific group and call that group in your playbook.
+
+Q: Can you have separate inventory files?
+A: Yes. You can have separate host files for web servers, DB servers, etc., and call the specific file directly in your playbook.
+
+Q: Does Ansible need special login credentials?
+A: No. It works with standard SSH, no special privileges required.
+
+
