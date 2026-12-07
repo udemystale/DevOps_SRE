@@ -1,0 +1,44 @@
+ANSIBLE NOTES (Student Version)
+
+WHAT IS ANSIBLE?
+Ansible is an open-source IT automation tool used to configure servers, deploy software, and manage infrastructure. It was created in 2012 and is widely used in real-time companies. Code is written in YAML format called Playbooks, which are human-readable and easy to understand.
+
+WHY ANSIBLE?
+
+Managing 100s or 1000s of servers manually is impossible
+Manual work causes ~40% human errors
+Ansible automates repeated tasks across all machines at once
+KEY FEATURES
+
+Agentless: No need to install any software on target machines
+Uses SSH to connect to machines
+YAML-based Playbooks (simple English-like syntax)
+Mature tool (since 2012), widely demanded in job market
+ARCHITECTURE
+
+Master Machine: Where Ansible is installed. Contains playbooks, host/inventory files, and controls all target machines.
+Target Machines: Remote servers where tasks are performed. No Ansible installation needed here.
+Playbook: YAML file containing instructions (what to do on which servers)
+Inventory/Host File: Contains IP addresses of target machines to run tasks on
+WHY NOT CHEF/PUPPET?
+Chef and Puppet require agent installation on every target machine, which is difficult especially with containerization (Docker/Kubernetes). Ansible is agentless, making it more popular.
+
+IDEMPOTENCY
+If you run the same Ansible command twice, it will not repeat the task. It checks if the task is already done and skips it.
+
+Q AND A PRACTICE
+
+Q: What is Ansible?
+A: Ansible is an open-source agentless automation and configuration management tool that uses YAML-based playbooks to manage servers via SSH.
+
+Q: Why is Ansible popular over Chef and Puppet?
+A: Because Ansible is agentless, meaning no software needs to be installed on target machines, making it simpler and scalable.
+
+Q: What is a Playbook?
+A: A YAML file that contains automation instructions telling Ansible what tasks to perform on which servers.
+
+Q: What is an Inventory file?
+A: A file containing IP addresses or hostnames of target machines where tasks will be executed.
+
+Q: What does Idempotent mean in Ansible?
+A: Running the same task multiple times will not change the result if it is already in the desired state.
