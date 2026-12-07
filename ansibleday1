@@ -42,3 +42,31 @@ A: A file containing IP addresses or hostnames of target machines where tasks wi
 
 Q: What does Idempotent mean in Ansible?
 A: Running the same task multiple times will not change the result if it is already in the desired state.
+
+Here are the notes from the session so far:
+
+Topic: Automation and Ansible Overview
+
+Why Automation?
+Repetitive tasks like installing software or restarting machines on multiple servers are time-consuming if done manually. For example, doing the same task on 5 machines manually is manageable, but on 100 or 1000 machines it becomes impossible. Human error rate also increases (around 40%). Automation solves this problem.
+
+What is Ansible?
+Ansible is an open-source IT automation tool used for configuration management, application deployment, and infrastructure management. It was introduced in 2012 and is a mature, widely adopted tool in the industry. Ansible code is written in YAML format (called Playbooks), which is simple and human-readable even for non-technical people.
+
+Why Ansible over Chef/Puppet?
+Ansible is agentless, meaning you do not need to install any software on the target machines. Chef and Puppet require an agent to be installed on each target machine, which creates extra complexity especially in containerized environments with Docker and Kubernetes. This is the main reason Ansible became more popular.
+
+How Ansible Works?
+Ansible uses SSH to connect to target machines, just like a human would log in manually. No special configuration or special permissions are needed beyond standard SSH access.
+
+Ansible Architecture:
+Master Machine: The server where Ansible is installed. It holds all configurations, playbooks, and target machine information.
+Target Machines: The remote servers where tasks need to be performed (install software, configure, restart, etc.).
+Playbook: A YAML file where all instructions/commands are written describing what needs to be done on the target machines.
+Inventory/Host File: A file containing the IP addresses of all target machines on which automation tasks will be performed.
+
+Key Benefits:
+Agentless configuration, simple YAML-based playbooks, works via SSH, supports thousands of machines, reduces human error, and is idempotent (running the same task again will not cause issues if already completed).
+
+What is Coming Next (Tomorrow's Class)?
+Practical setup of Ansible, SSH configuration, public/private key concepts, and hands-on work with Docker containers will be covered.
