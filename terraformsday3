@@ -66,3 +66,43 @@ A: It updates the state file if any manual changes were made directly to the inf
 
 Q: What is the state file?
 A: It acts as memory for Terraform, storing information about all infrastructure activities performed.
+Here are the remaining notes and Q&A summary from the session:
+
+ANSIBLE OVERVIEW
+
+Ansible is an open-source IT automation tool used for configuration management, application deployment, and infrastructure management. It works agentlessly, meaning no software needs to be installed on target machines. It communicates via SSH only.
+
+Architecture has two parts:
+
+Master Machine: Where Ansible is installed. Contains playbooks, inventory files, and all configurations.
+Target Machines: The servers where tasks are executed.
+Key Components:
+
+Playbook: Written in YAML, contains instructions on what tasks to perform on target machines.
+Inventory File: Contains IP addresses or hostnames of target machines. Can be grouped (e.g., web servers, DB servers) and can have separate files for different server groups.
+CMDB (Configuration Management Database): Stores records of all activities performed.
+Modules: Ready-made tools/plugins used within playbooks.
+Why Ansible is popular over Chef/Puppet: Agentless architecture. Chef and Puppet require agent installation on every target machine, which is impractical in containerized environments.
+
+Tomorrow's class will cover practical setup using Docker containers, SSH key configuration, and running playbooks.
+
+TERRAFORM ADVANCED
+
+Key commands:
+
+terraform init: Downloads providers and dependencies, creates .terraform folder, locks the main file.
+terraform plan: Compares current state with code, shows what will be created or destroyed.
+terraform apply: Executes actual infrastructure changes and updates the state file.
+terraform refresh: Updates state file if manual changes were made to infrastructure.
+terraform destroy: Destroys all resources defined in the code. Use -target flag to destroy a specific resource.
+terraform validate: Checks syntax of the code.
+terraform fmt: Formats code for readability; changes should be committed afterward.
+State File: Best practice is to store it in AWS S3 for versioning and security. DynamoDB can be used for state locking.
+
+Backend Configuration: Defined in a separate backend.tf file to specify where the state file is stored.
+
+Modules: Reusable groups of resources. Called using a source reference in main.tf.
+
+Workspaces: Allows managing multiple environments (dev, staging, prod) from a single machine using terraform workspace new and terraform workspace select commands.
+
+Sensitive credentials should not be hardcoded; use AWS Configure or environment variables instead (introduced from version 0.13+).
