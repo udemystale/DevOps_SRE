@@ -1,3 +1,36 @@
+Here are the Terraform notes based on the session:
+
+What is Terraform
+Terraform is an infrastructure as code tool used to provision, manage, and automate cloud infrastructure. It uses state files to track what has been created.
+
+Key Terraform Commands
+
+terraform init - Downloads and installs all required providers and dependencies. Creates a hidden .terraform folder. Must be run before anything else.
+
+terraform plan - Reads the current state file and compares it with your code. Shows what will be created, changed, or deleted. Does not make any actual changes.
+
+terraform apply - Executes the actual changes to the infrastructure after you are satisfied with the plan. Updates the state file with new information.
+
+terraform destroy - Destroys all resources that were created by the Terraform code. Only removes what is tracked in the state file.
+
+terraform refresh - Updates the state file if any manual changes were made directly to the infrastructure outside of Terraform.
+
+terraform validate - Checks the syntax of your Terraform code to ensure there are no errors before running plan or apply.
+
+terraform fmt - Formats your Terraform code for proper indentation and readability. After running this, you should push the updated code to your repository.
+
+Important Concepts
+
+State file - Stores all information about the infrastructure that Terraform has created. Similar to how Kubernetes uses etcd and Terraform uses its own state file as memory.
+
+Destroying a specific resource - If you want to delete only one resource out of many, you can use the target flag along with the resource name in the destroy command.
+
+Version consideration - Always use Terraform version 0.13 or higher in production. Earlier versions required you to hardcode access keys and secret keys directly in the code, which is a security risk. From version 0.13 onwards, credentials can be configured through AWS CLI or cloud plugins securely.
+
+Sensitive variables - From version 0.14 onwards, sensitive data like credentials can be handled more securely and are not exposed in plan outputs.
+
+Providers and plugins - Terraform connects to cloud platforms like AWS through providers. These are downloaded during terraform init.
+
 Here are Terraform notes and Interview Q&A based on the session:
 
 TERRAFORM NOTES:
